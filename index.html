@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attersap | Architecting the New Frontier of Automation with AI</title>
+  <meta name="description" content="Attersap builds low-cost, highly customized AI automation solutions, SaaS tools, and resilient cybersecurity architectures tailored to your workflows.">
+  <meta name="keywords" content="Attersap, AI Automation, Process Automation, IT Automation, Chatty, DocuExtract, Quote Calculator, Cybersecurity Consulting, ISO 27001">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="./logo.png">
+  
+  <link rel="stylesheet" href="/src/style.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-[#06080c] text-zinc-100 antialiased selection:bg-yellow-400 selection:text-black">
+
+  <!-- Atmospheric Ambient Meshes -->
+  <div class="fixed inset-0 bg-grid-subtle pointer-events-none z-0 opacity-40"></div>
+  <div class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[650px] bg-eonix-ambient pointer-events-none z-0 opacity-75"></div>
+
+  <!-- Header / Navigation (Eonix Minimalist Dark Navbar matching Mockup) -->
+  <header class="sticky top-0 z-50 bg-[#06080c]/90 backdrop-blur-xl border-b border-zinc-900/80 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo (White Text + Colorful 3D Rubik's Cube on Dark) -->
+      <a href="#" class="flex items-center gap-3 group">
+        <img src="./logo.png" alt="Attersap Logo" class="h-8 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+      </a>
+
+      <!-- Desktop Nav Links (Clean, Spacious Uppercase matching Mockup) -->
+      <nav class="hidden md:flex items-center gap-9 text-xs font-mono-tech uppercase tracking-widest text-zinc-300">
+        <a href="#solutions" class="hover:text-yellow-400 transition-colors">SOLUTIONS</a>
+        <a href="#approach" class="hover:text-yellow-400 transition-colors">TECHNOLOGY</a>
+        <a href="#services" class="hover:text-yellow-400 transition-colors">RESOURCES</a>
+        <a href="#contact" class="hover:text-yellow-400 transition-colors">ABOUT</a>
+      </nav>
+
+      <!-- Action Button (Pill button with yellow outline matching Mockup) -->
+      <div class="hidden md:flex items-center gap-4">
+        <a href="#contact" class="px-6 py-2.5 text-xs font-mono-tech font-bold uppercase tracking-wider rounded-full border border-yellow-400/80 text-yellow-400 hover:bg-yellow-400 hover:text-black shadow-[0_0_15px_rgba(250,204,21,0.15)] hover:shadow-[0_0_20px_rgba(250,204,21,0.4)] transition-all duration-200">
+          REQUEST DEMO
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900 focus:outline-none" aria-label="Toggle Navigation">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-b border-zinc-900 bg-[#06080c]/98 backdrop-blur-2xl px-6 pt-3 pb-6 space-y-4 font-mono-tech text-xs uppercase tracking-wider">
+      <a href="#solutions" class="mobile-nav-link block py-2 text-zinc-300 hover:text-yellow-400">SOLUTIONS</a>
+      <a href="#approach" class="mobile-nav-link block py-2 text-zinc-300 hover:text-yellow-400">TECHNOLOGY</a>
+      <a href="#services" class="mobile-nav-link block py-2 text-zinc-300 hover:text-yellow-400">RESOURCES</a>
+      <a href="#contact" class="mobile-nav-link block py-2 text-zinc-300 hover:text-yellow-400">ABOUT</a>
+      <a href="#contact" class="mobile-nav-link block w-full text-center mt-4 px-5 py-3 text-xs font-bold uppercase rounded-full bg-yellow-400 text-black">
+        REQUEST DEMO
+      </a>
+    </div>
+  </header>
+
+  <!-- Editorial Hero Section (Exact 1:1 match to Hero Mockup) -->
+  <section class="relative pt-20 pb-20 lg:pt-28 lg:pb-32 overflow-hidden">
+    
+    <!-- Hero Atmospheric CAD Blueprint Tech Graphic on Right -->
+    <div class="hero-bg-container">
+      <img src="./hero-bg.jpg" alt="Attersap Industrial Blueprint Graphic" class="hero-bg-img">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-3xl space-y-7">
+        
+        <!-- Yellow Pill Badge (+ OUR PLATFORM) -->
+        <div>
+          <span class="pill-badge-yellow">+ OUR PLATFORM</span>
+        </div>
+
+        <!-- Big Editorial Headline -->
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white leading-[1.08] tracking-tight">
+          Architecting the New <span class="text-yellow-400 drop-shadow-[0_0_35px_rgba(250,204,21,0.55)]">Frontier</span> of Automation <span class="text-yellow-400 drop-shadow-[0_0_35px_rgba(250,204,21,0.55)]">with AI</span>
+        </h1>
+
+        <!-- Subtitle matching Mockup -->
+        <p class="text-lg sm:text-xl text-zinc-300 font-normal leading-relaxed pt-1">
+          TTERSAP leverages deep-tech automation to redefine operational efficiency. Discover how we're transforming the digital landscape.
+        </p>
+
+        <!-- CTA Links -->
+        <div class="pt-4 flex flex-wrap items-center gap-6 text-xs font-mono-tech">
+          <a href="#solutions" class="px-6 py-3 rounded-full bg-yellow-400 text-black font-bold uppercase tracking-wider hover:bg-yellow-300 transition-all flex items-center gap-2 shadow-[0_0_20px_rgba(250,204,21,0.3)]">
+            <span>Explore SaaS Instruments</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#approach" class="inline-flex items-center gap-2 text-zinc-400 hover:text-yellow-400 transition-colors uppercase font-bold tracking-wider">
+            <span>Our Methodology</span>
+            <i data-lucide="arrow-down" class="w-4 h-4 text-yellow-400"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Modular Capabilities Grid (Exact 1:1 match to the 4 Cards in Hero Mockup) -->
+  <section id="solutions" class="py-24 bg-[#080a0f] border-t border-zinc-900/80 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="mb-14 space-y-3">
+        <div class="descriptor">
+          <span class="descriptor-plus">+ </span>Proprietary Instruments
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+          Turnkey <span class="text-grad">SaaS Products</span>
+        </h2>
+        <p class="text-zinc-400 text-sm sm:text-base max-w-2xl">
+          Four purpose-built automation instruments engineered to eliminate critical operational bottlenecks immediately.
+        </p>
+      </div>
+
+      <!-- 4-Card Modular Row (Matching the 4 Mockup Cards) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Card 1: Chatty (Intuitive Interaction) -->
+        <div class="tool-card p-5 flex flex-col justify-between group">
+          <div>
+            <!-- Visual Isometric Schematic Header Image -->
+            <div class="overflow-hidden rounded-xl mb-5 border border-zinc-800/80 group-hover:border-yellow-400/40 transition-all bg-black">
+              <img src="./card-chatty.jpg" alt="AI Receptionist Chatty Schematic" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+
+            <div class="mb-3">
+              <span class="pill-badge-yellow text-[10px] py-1 px-3">+ AI Receptionist</span>
+            </div>
+            
+            <h3 class="text-lg font-bold text-white tracking-wide uppercase mb-1">INTUITIVE INTERACTION</h3>
+            <div class="text-xs font-mono-tech text-yellow-400/90 font-medium mb-3">Chatty Platform</div>
+            
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              TTERSAP leverages deep-tech automation to redefine operational customer engagement with 24/7 intelligent interactions.
+            </p>
+
+            <button type="button" class="read-more-btn flex items-center gap-1.5 text-xs font-mono-tech text-yellow-400 hover:text-yellow-300 font-semibold mt-4 focus:outline-none transition-colors">
+              <span class="read-more-text">Read More</span>
+              <span class="text-sm">→</span>
+            </button>
+
+            <!-- Expandable Detailed Technical Paragraph -->
+            <div class="tool-more-content text-xs text-zinc-400 leading-relaxed border-t border-zinc-800/80 pt-3">
+              Chatty understands customer context, qualifies incoming leads against your business criteria, schedules appointments directly into your calendar, and handles multi-turn customer queries naturally without staffing overhead.
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: DocuExtract (Document Intelligence) -->
+        <div class="tool-card p-5 flex flex-col justify-between group">
+          <div>
+            <!-- Visual Microchip Header Image -->
+            <div class="overflow-hidden rounded-xl mb-5 border border-zinc-800/80 group-hover:border-yellow-400/40 transition-all bg-black">
+              <img src="./card-docu.jpg" alt="Document Intelligence DocuExtract Processor" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+
+            <div class="mb-3">
+              <span class="pill-badge-yellow text-[10px] py-1 px-3">+ Document Intelligence</span>
+            </div>
+            
+            <h3 class="text-lg font-bold text-white tracking-wide uppercase mb-1">DOCUMENT INTELLIGENCE</h3>
+            <div class="text-xs font-mono-tech text-yellow-400/90 font-medium mb-3">DocuExtract Engine</div>
+            
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Tranigencs documents deep-tech automation to redefine paperwork extraction straight into CRM systems.
+            </p>
+
+            <button type="button" class="read-more-btn flex items-center gap-1.5 text-xs font-mono-tech text-yellow-400 hover:text-yellow-300 font-semibold mt-4 focus:outline-none transition-colors">
+              <span class="read-more-text">Read More</span>
+              <span class="text-sm">→</span>
+            </button>
+
+            <div class="tool-more-content text-xs text-zinc-400 leading-relaxed border-t border-zinc-800/80 pt-3">
+              DocuExtract uses proprietary OCR and Large Language Models to pull critical key-value data from invoices, vendor receipts, contracts, and customer forms, routing structured records directly into QuickBooks, Stripe, or PostgreSQL with zero human manual entry.
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Quote Calculator (Pricing Engine) -->
+        <div class="tool-card p-5 flex flex-col justify-between group">
+          <div>
+            <!-- Visual Computing Core Header Image -->
+            <div class="overflow-hidden rounded-xl mb-5 border border-zinc-800/80 group-hover:border-yellow-400/40 transition-all bg-black">
+              <img src="./card-quote.jpg" alt="Pricing Engine Quote Calculator Processor" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+
+            <div class="mb-3">
+              <span class="pill-badge-yellow text-[10px] py-1 px-3">+ Pricing Engine</span>
+            </div>
+            
+            <h3 class="text-lg font-bold text-white tracking-wide uppercase mb-1">PRICING ENGINE</h3>
+            <div class="text-xs font-mono-tech text-yellow-400/90 font-medium mb-3">Quote Calculator</div>
+            
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Custom-pricing techwiids flown pricing intelligenced with AI to generate instant, error-free customer quotes.
+            </p>
+
+            <button type="button" class="read-more-btn flex items-center gap-1.5 text-xs font-mono-tech text-yellow-400 hover:text-yellow-300 font-semibold mt-4 focus:outline-none transition-colors">
+              <span class="read-more-text">Read More</span>
+              <span class="text-sm">→</span>
+            </button>
+
+            <div class="tool-more-content text-xs text-zinc-400 leading-relaxed border-t border-zinc-800/80 pt-3">
+              Configured with your exact profit margin formulas, labor variables, and component costs, Quote Calculator enables sales reps and customers to generate binding, accurate quotes in seconds—eliminating spreadsheet estimation errors.
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: SLM (Strategic Insights) -->
+        <div class="tool-card p-5 flex flex-col justify-between group">
+          <div>
+            <!-- Visual Server Knowledge Node Header Image -->
+            <div class="overflow-hidden rounded-xl mb-5 border border-zinc-800/80 group-hover:border-yellow-400/40 transition-all bg-black">
+              <img src="./card-slm.jpg" alt="Strategic Insights SLM Server Stack" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+
+            <div class="mb-3">
+              <span class="pill-badge-yellow text-[10px] py-1 px-3">+ Strategic Insights</span>
+            </div>
+            
+            <h3 class="text-lg font-bold text-white tracking-wide uppercase mb-1">STRATEGIC INSIGHTS</h3>
+            <div class="text-xs font-mono-tech text-yellow-400/90 font-medium mb-3">SLM Synthesis Core</div>
+            
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Strategic Insights for new engineering, synthesizing dense enterprise knowledge into structured execution.
+            </p>
+
+            <button type="button" class="read-more-btn flex items-center gap-1.5 text-xs font-mono-tech text-yellow-400 hover:text-yellow-300 font-semibold mt-4 focus:outline-none transition-colors">
+              <span class="read-more-text">Read More</span>
+              <span class="text-sm">→</span>
+            </button>
+
+            <div class="tool-more-content text-xs text-zinc-400 leading-relaxed border-t border-zinc-800/80 pt-3">
+              SLM (Study Last Minute / Strategic Logic Model) parses voluminous 100+ page technical manuals, policy documents, and compliance guides into digestible action items, study notes, and executive summaries instantly.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 3: The Paradigm Process Cycle (Exact 1:1 match to Cycle Mockup 1791129101630) -->
+  <section id="approach" class="py-28 bg-[#06080c] border-t border-zinc-900/80 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header matching Mockup: [TECHNOLOGY PLATFORM] OUR APPROACH -->
+      <div class="mb-16">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="px-3.5 py-1 rounded-full border border-zinc-700/80 text-zinc-400 font-mono-tech text-xs tracking-wider uppercase bg-zinc-900/40">
+            TECHNOLOGY PLATFORM
+          </span>
+          <span class="text-yellow-400 font-mono-tech text-xs font-bold tracking-wider uppercase">
+            OUR APPROACH
+          </span>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+          The Future of Business <br class="hidden sm:inline">Automation is Here.
+        </h2>
+      </div>
+
+      <!-- Main Cycle Container: 5-Stage Horizontal Flow + Right Vertical Sticky Navigation -->
+      <div class="grid lg:grid-cols-12 gap-8 items-start mb-16">
+        
+        <!-- Left 10 Columns: 5-Stage Horizontal Flow with Glowing Yellow Arrows -->
+        <div class="lg:col-span-10">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            
+            <!-- Stage 01: Operational Bottleneck Audit -->
+            <div class="cycle-stage-card p-5 flex flex-col justify-between group active" data-stage="1">
+              <div>
+                <!-- Icon + Glowing Arrow Row -->
+                <div class="flex items-center justify-between mb-6">
+                  <!-- Magnifying Glass Icon -->
+                  <div class="w-12 h-12 rounded-xl bg-yellow-400/10 border border-yellow-400/30 flex items-center justify-center text-yellow-400">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                  </div>
+                  <!-- Glowing Arrow pointing to step 2 (hidden on mobile/stacked) -->
+                  <div class="hidden lg:flex items-center text-yellow-400 cycle-arrow-glow pr-2">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="text-sm font-mono-tech text-zinc-500 font-bold mb-1">01</div>
+                <h3 class="text-base font-bold text-white mb-2 leading-snug">Operational Bottleneck Audit</h3>
+                <p class="text-xs text-zinc-400 leading-relaxed">
+                  Identify friction points and inefficient processes.
+                </p>
+              </div>
+            </div>
+
+            <!-- Stage 02: AI Architecture Build -->
+            <div class="cycle-stage-card p-5 flex flex-col justify-between group" data-stage="2">
+              <div>
+                <!-- Gears + Brain Icon Row -->
+                <div class="flex items-center justify-between mb-6">
+                  <div class="w-12 h-12 rounded-xl bg-yellow-400/10 border border-yellow-400/30 flex items-center justify-center text-yellow-400">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="3"></circle>
+                      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                  </div>
+                  <!-- Glowing Arrow -->
+                  <div class="hidden lg:flex items-center text-yellow-400 cycle-arrow-glow pr-2">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="text-sm font-mono-tech text-zinc-500 font-bold mb-1">02</div>
+                <h3 class="text-base font-bold text-white mb-2 leading-snug">AI Architecture Build</h3>
+                <p class="text-xs text-zinc-400 leading-relaxed">
+                  Design bespoke AI models and logic layers.
+                </p>
+              </div>
+            </div>
+
+            <!-- Stage 03: Tools & Systems Integration -->
+            <div class="cycle-stage-card p-5 flex flex-col justify-between group" data-stage="3">
+              <div>
+                <!-- Nodes + Cloud Icon Row -->
+                <div class="flex items-center justify-between mb-6">
+                  <div class="w-12 h-12 rounded-xl bg-yellow-400/10 border border-yellow-400/30 flex items-center justify-center text-yellow-400">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="2" width="6" height="6" rx="1"></rect>
+                      <rect x="16" y="2" width="6" height="6" rx="1"></rect>
+                      <rect x="9" y="16" width="6" height="6" rx="1"></rect>
+                      <path d="M5 8v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"></path>
+                      <line x1="12" y1="13" x2="12" y2="16"></line>
+                    </svg>
+                  </div>
+                  <!-- Glowing Arrow -->
+                  <div class="hidden lg:flex items-center text-yellow-400 cycle-arrow-glow pr-2">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="text-sm font-mono-tech text-zinc-500 font-bold mb-1">03</div>
+                <h3 class="text-base font-bold text-white mb-2 leading-snug">Tools &amp; Systems Integration</h3>
+                <p class="text-xs text-zinc-400 leading-relaxed">
+                  Connect models with existing platforms (ERP, CRM).
+                </p>
+              </div>
+            </div>
+
+            <!-- Stage 04: Continuous Feedback & Security Loop (With Curved Yellow Return Arrow) -->
+            <div class="cycle-stage-card p-5 flex flex-col justify-between group relative" data-stage="4">
+              <div>
+                <!-- Server + Loop Icon Row -->
+                <div class="flex items-center justify-between mb-6">
+                  <div class="w-12 h-12 rounded-xl bg-yellow-400/10 border border-yellow-400/30 flex items-center justify-center text-yellow-400">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                      <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                      <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                      <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                    </svg>
+                  </div>
+                  <!-- Glowing Arrow -->
+                  <div class="hidden lg:flex items-center text-yellow-400 cycle-arrow-glow pr-2">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="text-sm font-mono-tech text-zinc-500 font-bold mb-1">04</div>
+                <h3 class="text-base font-bold text-white mb-2 leading-snug">Continuous Feedback &amp; Security Loop</h3>
+                <p class="text-xs text-zinc-400 leading-relaxed mb-4">
+                  Monitor, secure, and update system logic.
+                </p>
+
+                <!-- Curved Return Loop Arrow matching Mockup -->
+                <div class="pt-2 flex items-center gap-2">
+                  <svg class="w-16 h-7 text-yellow-400 cycle-arrow-glow" viewBox="0 0 64 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M 4,4 L 4,16 Q 4,24 16,24 L 54,24 M 46,18 L 54,24 L 46,28" />
+                  </svg>
+                  <span class="text-[10px] font-mono-tech text-yellow-400 uppercase tracking-wider">REFINES</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage 05: Scaled Deployment Result -->
+            <div class="cycle-stage-card p-5 flex flex-col justify-between group" data-stage="5">
+              <div>
+                <!-- Rocket Icon Row -->
+                <div class="flex items-center justify-between mb-6">
+                  <div class="w-12 h-12 rounded-xl bg-yellow-400/10 border border-yellow-400/30 flex items-center justify-center text-yellow-400">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+                      <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+                      <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+                      <path d="M12 9v-5s3.03.55 4 2c1.08 1.62 0 5 0 5"></path>
+                    </svg>
+                  </div>
+                  <!-- Rocket Upward Arrow -->
+                  <div class="text-yellow-400 cycle-arrow-glow pr-2">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="12" y1="19" x2="12" y2="5"></line>
+                      <polyline points="5 12 12 5 19 12"></polyline>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="text-sm font-mono-tech text-zinc-500 font-bold mb-1">05</div>
+                <h3 class="text-base font-bold text-white mb-2 leading-snug">Scaled Deployment Result</h3>
+                <p class="text-xs text-zinc-400 leading-relaxed">
+                  Unlock efficiencies and measurable ROI.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right 2 Columns: Vertical Progress Sidebar (Exact match to Mockup) -->
+        <div class="lg:col-span-2 hidden lg:block pl-4">
+          <div class="relative py-2 space-y-7 border-l-2 border-zinc-800 font-mono-tech text-xs">
+            
+            <button type="button" class="cycle-sidebar-item flex items-center gap-3.5 -ml-[7px] text-zinc-400 hover:text-white transition-all text-left focus:outline-none" data-target="1">
+              <div class="cycle-sidebar-dot"></div>
+              <span class="cycle-sidebar-label text-xs">Audit</span>
+            </button>
+
+            <button type="button" class="cycle-sidebar-item flex items-center gap-3.5 -ml-[7px] text-zinc-400 hover:text-white transition-all text-left focus:outline-none" data-target="2">
+              <div class="cycle-sidebar-dot"></div>
+              <span class="cycle-sidebar-label text-xs">Architecture</span>
+            </button>
+
+            <button type="button" class="cycle-sidebar-item active flex items-center gap-3.5 -ml-[7px] text-zinc-400 hover:text-white transition-all text-left focus:outline-none" data-target="3">
+              <div class="cycle-sidebar-dot"></div>
+              <span class="cycle-sidebar-label text-xs font-bold text-yellow-400">Integration</span>
+            </button>
+
+            <button type="button" class="cycle-sidebar-item flex items-center gap-3.5 -ml-[7px] text-zinc-400 hover:text-white transition-all text-left focus:outline-none" data-target="4">
+              <div class="cycle-sidebar-dot"></div>
+              <span class="cycle-sidebar-label text-xs">Feedback Loop</span>
+            </button>
+
+            <button type="button" class="cycle-sidebar-item flex items-center gap-3.5 -ml-[7px] text-zinc-400 hover:text-white transition-all text-left focus:outline-none" data-target="5">
+              <div class="cycle-sidebar-dot"></div>
+              <span class="cycle-sidebar-label text-xs">Result</span>
+            </button>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Split Dual-Action CTA Banner (Exact 1:1 match to Mockup bottom) -->
+      <div class="grid md:grid-cols-2 gap-6 pt-4">
+        
+        <!-- Left Split CTA: Explore SaaS Products -->
+        <a href="#solutions" class="cta-split-card group flex items-center justify-between block cursor-pointer">
+          <span class="text-2xl sm:text-3xl font-extrabold text-white group-hover:text-yellow-400 transition-colors">
+            Explore SaaS Products
+          </span>
+          <span class="cta-arrow text-2xl text-zinc-500 transition-transform duration-300">
+            →
+          </span>
+        </a>
+
+        <!-- Right Split CTA: Inquire Now -->
+        <a href="#contact" class="cta-split-card group flex items-center justify-between block cursor-pointer">
+          <span class="text-2xl sm:text-3xl font-extrabold text-white group-hover:text-yellow-400 transition-colors">
+            Inquire Now
+          </span>
+          <span class="cta-arrow text-2xl text-zinc-500 transition-transform duration-300">
+            →
+          </span>
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 4: Enterprise Consulting & Core Services -->
+  <section id="services" class="py-24 bg-[#080a0f] border-t border-zinc-900/80 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="mb-14 space-y-3">
+        <div class="descriptor">
+          <span class="descriptor-plus">+ </span>Capabilities &amp; Advisory
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+          Enterprise <span class="text-grad">Services &amp; Consulting</span>
+        </h2>
+        <p class="text-zinc-400 text-sm sm:text-base max-w-2xl">
+          Comprehensive consulting, bespoke pipeline engineering, and end-to-end security architecture.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- IT Automation -->
+        <div class="tool-card p-6 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="descriptor"><span class="descriptor-plus">+ </span>Infrastructure</div>
+            <h3 class="text-xl font-bold text-white">IT Automation</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              We eliminate manual overhead in managing your tech stack. Automated user provisioning, network monitoring, and routine maintenance scripts keep IT running silently.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-zinc-900 text-xs font-mono-tech text-yellow-400">
+            ✓ Automated Provisioning
+          </div>
+        </div>
+
+        <!-- Process Automation -->
+        <div class="tool-card p-6 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="descriptor"><span class="descriptor-plus">+ </span>Workflows</div>
+            <h3 class="text-xl font-bold text-white">Process Automation</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Stop losing money to repetitive data entry and manual coordination. We design tailored workflow automations connecting CRM, accounting software, and communication tools.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-zinc-900 text-xs font-mono-tech text-yellow-400">
+            ✓ Zero-Error Flow
+          </div>
+        </div>
+
+        <!-- Cybersecurity & ISO 27001 Consulting -->
+        <div class="tool-card p-6 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="descriptor"><span class="descriptor-plus">+ </span>Security &amp; Compliance</div>
+            <h3 class="text-xl font-bold text-white">Cybersecurity &amp; ISO</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Protect sensitive business operations. We provide security consulting, automated vulnerability scans, and ISO 27001 readiness audits tailored to growing teams.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-zinc-900 text-xs font-mono-tech text-yellow-400">
+            ✓ ISO 27001 Ready
+          </div>
+        </div>
+
+        <!-- AI Consulting -->
+        <div class="tool-card p-6 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="descriptor"><span class="descriptor-plus">+ </span>Intelligence</div>
+            <h3 class="text-xl font-bold text-white">AI Consulting</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Not sure where AI fits into your business? We analyze your daily operations to identify bottlenecks and provide strategic roadmaps for deploying Large Language Models securely.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-zinc-900 text-xs font-mono-tech text-yellow-400">
+            ✓ Strategic LLM Roadmaps
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 5: Verified Case Study Spotlight -->
+  <section id="casestudy" class="py-24 bg-[#06080c] border-t border-zinc-900/80 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="p-8 sm:p-12 rounded-3xl bg-zinc-950 border border-zinc-800/80 space-y-8">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-zinc-900">
+          <div>
+            <div class="descriptor"><span class="descriptor-plus">+ </span>Verified Case Study</div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">
+              Automating Customer Intake for a Regional Service Provider
+            </h2>
+          </div>
+          <span class="text-xs font-mono-tech px-3.5 py-1.5 rounded-full bg-yellow-400/10 text-yellow-400 border border-yellow-400/30 font-bold self-start sm:self-auto">
+            100% SUCCESSFUL LAUNCH
+          </span>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 items-start">
+          <div class="space-y-4">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+              <span>The Operational Challenge</span>
+            </h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              A growing regional service firm was spending over <strong>20 hours a week</strong> manually copying client data from web forms into their scheduling and accounting software, leading to delayed customer responses and data entry errors.
+            </p>
+
+            <h3 class="text-base font-bold text-white flex items-center gap-2 pt-4">
+              <span class="w-2 h-2 rounded-full bg-yellow-400"></span>
+              <span>The Attersap Solution</span>
+            </h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              We designed a custom process automation pipeline that instantly captured lead data, verified information accuracy using AI, generated a personalized welcome email, and populated the client directly into their CRM and billing systems.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span>The Measurable Results</span>
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+              <div class="p-4 rounded-2xl bg-black border border-zinc-800 text-center">
+                <div class="text-3xl font-extrabold text-yellow-400 font-mono-tech">100%</div>
+                <div class="text-xs text-zinc-400 mt-1">Time Reclaimed</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-black border border-zinc-800 text-center">
+                <div class="text-3xl font-extrabold text-white font-mono-tech">0</div>
+                <div class="text-xs text-zinc-400 mt-1">Onboarding Errors</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-black border border-zinc-800 text-center">
+                <div class="text-3xl font-extrabold text-yellow-400 font-mono-tech">&lt;2 Min</div>
+                <div class="text-xs text-zinc-400 mt-1">Lead Response Time</div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#06080c] border border-zinc-900 text-xs font-mono-tech text-zinc-400 flex items-center gap-3 mt-4">
+              <i data-lucide="check-circle" class="w-5 h-5 text-yellow-400 shrink-0"></i>
+              <span>Reclaimed 100% of data entry time, compressing response time from 4 hours to under 2 minutes.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 6: Interactive Scope & Cost Estimator -->
+  <section id="calculator" class="py-24 bg-[#080a0f] border-t border-zinc-900/80 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="mb-14 space-y-3">
+        <div class="descriptor"><span class="descriptor-plus">+ </span>Instant Tool</div>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+          Configure Your <span class="text-grad">Automation Scope</span>
+        </h2>
+        <p class="text-zinc-400 text-sm sm:text-base">
+          Configure requirements below to estimate project delivery timelines and budget brackets instantly.
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-10 rounded-3xl bg-zinc-950 border border-zinc-800/80 shadow-2xl grid lg:grid-cols-12 gap-8 items-start font-mono-tech">
+        
+        <div class="lg:col-span-8 space-y-8">
+          <div>
+            <label class="block text-xs uppercase text-zinc-300 mb-3 flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-yellow-400/20 text-yellow-400 flex items-center justify-center text-[10px]">1</span>
+              <span>Primary Automation Scope</span>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button type="button" class="scope-btn px-4 py-3.5 rounded-xl border text-left text-xs transition-all border-yellow-400 bg-yellow-400/10 text-yellow-400" data-type="process" data-days="14" data-cost="2000">
+                <div class="font-bold text-sm mb-0.5">Process Automation</div>
+                <div class="text-zinc-400 text-[11px]">CRM + Invoices + Sync</div>
+              </button>
+              <button type="button" class="scope-btn px-4 py-3.5 rounded-xl border text-left text-xs transition-all border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:border-zinc-700" data-type="saas" data-days="21" data-cost="3500">
+                <div class="font-bold text-sm mb-0.5">SaaS Tool Setup</div>
+                <div class="text-zinc-400 text-[11px]">Chatty + DocuExtract</div>
+              </button>
+              <button type="button" class="scope-btn px-4 py-3.5 rounded-xl border text-left text-xs transition-all border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:border-zinc-700" data-type="full" data-days="30" data-cost="5500">
+                <div class="font-bold text-sm mb-0.5">Full IT &amp; Security</div>
+                <div class="text-zinc-400 text-[11px]">ISO 27001 + Custom App</div>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs uppercase text-zinc-300 mb-3 flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-yellow-400/20 text-yellow-400 flex items-center justify-center text-[10px]">2</span>
+              <span>Additional Modules</span>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <label class="flex items-center gap-3 p-3.5 rounded-xl bg-black border border-zinc-800 cursor-pointer hover:border-zinc-700">
+                <input type="checkbox" class="feature-checkbox accent-yellow-400 w-4 h-4" data-days="5" data-cost="800" checked>
+                <span class="text-zinc-300">Custom Web Dashboard</span>
+              </label>
+              <label class="flex items-center gap-3 p-3.5 rounded-xl bg-black border border-zinc-800 cursor-pointer hover:border-zinc-700">
+                <input type="checkbox" class="feature-checkbox accent-yellow-400 w-4 h-4" data-days="7" data-cost="1200">
+                <span class="text-zinc-300">Chatty AI Lead Qualifier</span>
+              </label>
+              <label class="flex items-center gap-3 p-3.5 rounded-xl bg-black border border-zinc-800 cursor-pointer hover:border-zinc-700">
+                <input type="checkbox" class="feature-checkbox accent-yellow-400 w-4 h-4" data-days="4" data-cost="600" checked>
+                <span class="text-zinc-300">Accounting / Stripe Sync</span>
+              </label>
+              <label class="flex items-center gap-3 p-3.5 rounded-xl bg-black border border-zinc-800 cursor-pointer hover:border-zinc-700">
+                <input type="checkbox" class="feature-checkbox accent-yellow-400 w-4 h-4" data-days="3" data-cost="500">
+                <span class="text-zinc-300">DocuExtract AI Parsing</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs uppercase text-zinc-300 mb-3 flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-yellow-400/20 text-yellow-400 flex items-center justify-center text-[10px]">3</span>
+              <span>Delivery Sprint Speed</span>
+            </label>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <button type="button" class="speed-btn px-4 py-3 rounded-xl border transition-all border-yellow-400 bg-yellow-400/10 text-yellow-400" data-mult="1.0">
+                Standard Sprint
+              </button>
+              <button type="button" class="speed-btn px-4 py-3 rounded-xl border transition-all border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:border-zinc-700" data-mult="1.2">
+                Fast-Track Expedited (+20%)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-black p-6 sm:p-8 rounded-2xl border border-zinc-800 flex flex-col justify-between h-full space-y-6">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b border-zinc-900">
+              <span class="text-xs text-zinc-400 uppercase">Estimated Proposal</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-yellow-400/10 text-yellow-400 border border-yellow-400/30">INSTANT</span>
+            </div>
+
+            <div class="space-y-4 my-6">
+              <div>
+                <span class="text-xs text-zinc-500 uppercase">Estimated Timeline</span>
+                <div id="estimate-time" class="text-3xl font-extrabold text-yellow-400 mt-1">19 Days</div>
+              </div>
+
+              <div>
+                <span class="text-xs text-zinc-500 uppercase">Estimated Budget</span>
+                <div id="estimate-price" class="text-3xl font-extrabold text-white mt-1">$3,400</div>
+                <div class="text-[11px] text-zinc-500 mt-1 font-sans">Includes Hostinger deployment support &amp; 30 days post-launch SLA.</div>
+              </div>
+            </div>
+          </div>
+
+          <a href="#contact" class="w-full py-3.5 text-center text-xs font-bold uppercase tracking-wider rounded-xl bg-yellow-400 text-black hover:bg-yellow-300 transition-colors">
+            Book Scoping Call →
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Consultation Brief & Contact Form -->
+  <section id="contact" class="py-24 bg-[#080a0f] border-t border-zinc-900/80 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
+        
+        <div class="lg:col-span-5 space-y-6">
+          <div class="descriptor"><span class="descriptor-plus">+ </span>Get In Touch</div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+            Ready to Automate Your Business?
+          </h2>
+          <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+            Tell us about your current workflows, repetitive bottlenecks, or the custom automation solution you need. We'll deliver a tailored proposal.
+          </p>
+
+          <div class="space-y-4 pt-4 text-xs font-mono-tech text-zinc-300">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-yellow-400/10 flex items-center justify-center text-yellow-400">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+              </div>
+              <span>contact@attersap.com</span>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-yellow-400/10 flex items-center justify-center text-yellow-400">
+                <i data-lucide="globe" class="w-4 h-4"></i>
+              </div>
+              <span>Hostinger Domain &amp; Static Fast CDN Ready</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 p-8 sm:p-10 rounded-3xl bg-zinc-950 border border-zinc-800/80 shadow-2xl relative font-mono-tech">
+          
+          <form id="contact-form" class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label for="user_name" class="block text-xs uppercase text-zinc-400 mb-2">Your Name *</label>
+                <input type="text" id="user_name" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-black border border-zinc-800 text-white placeholder-zinc-700 focus:outline-none focus:border-yellow-400 transition-colors">
+              </div>
+
+              <div>
+                <label for="user_email" class="block text-xs uppercase text-zinc-400 mb-2">Work Email *</label>
+                <input type="email" id="user_email" required placeholder="john@company.com" class="w-full px-4 py-3 rounded-xl bg-black border border-zinc-800 text-white placeholder-zinc-700 focus:outline-none focus:border-yellow-400 transition-colors">
+              </div>
+            </div>
+
+            <div>
+              <label for="service_interest" class="block text-xs uppercase text-zinc-400 mb-2">Primary Interest</label>
+              <select id="service_interest" class="w-full px-4 py-3 rounded-xl bg-black border border-zinc-800 text-white focus:outline-none focus:border-yellow-400 transition-colors">
+                <option value="saas">SaaS Instruments (Chatty / DocuExtract / Quote Calc / SLM)</option>
+                <option value="process">Process &amp; Workflow Automation</option>
+                <option value="it">IT Automation &amp; System Integration</option>
+                <option value="cyber">Cybersecurity &amp; ISO 27001 Consulting</option>
+                <option value="ai">AI Consulting &amp; LLM Roadmaps</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="user_message" class="block text-xs uppercase text-zinc-400 mb-2">Workflow Brief &amp; Bottlenecks *</label>
+              <textarea id="user_message" rows="4" required placeholder="Describe your manual processes, tools used, or what you want to automate..." class="w-full px-4 py-3 rounded-xl bg-black border border-zinc-800 text-white placeholder-zinc-700 focus:outline-none focus:border-yellow-400 transition-colors resize-none"></textarea>
+            </div>
+
+            <button type="submit" id="submit-btn" class="w-full py-4 text-xs font-mono-tech font-bold uppercase tracking-wider rounded-xl bg-yellow-400 text-black hover:bg-yellow-300 transition-colors flex items-center justify-center gap-2">
+              <span>Submit Automation Brief</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+
+            <div id="form-success" class="hidden p-4 rounded-xl bg-yellow-400/10 border border-yellow-400/30 text-yellow-400 text-xs items-center gap-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-yellow-400 shrink-0"></i>
+              <span>Thank you! Your inquiry has been received. Our team will review your brief and contact you within 24 hours.</span>
+            </div>
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer (Clean matching Mockup footer: © 2026 - All rights reserved. | ATTERSAP Logo | Link Links Resources Contact) -->
+  <footer class="bg-[#06080c] border-t border-zinc-900 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-zinc-900/80">
+        <div class="text-xs font-mono-tech text-zinc-500">
+          © 2026 - All rights reserved.
+        </div>
+
+        <div>
+          <a href="#" class="inline-block">
+            <img src="./logo.png" alt="Attersap Logo" class="h-8 w-auto object-contain">
+          </a>
+        </div>
+
+        <div class="flex items-center gap-8 text-xs font-mono-tech text-zinc-400 uppercase tracking-wider">
+          <a href="#solutions" class="hover:text-yellow-400 transition-colors">Solutions</a>
+          <a href="#approach" class="hover:text-yellow-400 transition-colors">Technology</a>
+          <a href="#services" class="hover:text-yellow-400 transition-colors">Resources</a>
+          <a href="#contact" class="hover:text-yellow-400 transition-colors">Contact</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono-tech text-zinc-600 gap-4">
+        <div>Architecting the New Frontier of Automation with AI. Built for Hostinger static hosting.</div>
+        <div class="flex gap-4">
+          <a href="#" class="hover:text-zinc-400">Privacy Policy</a>
+          <a href="#" class="hover:text-zinc-400">Terms of Service</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
