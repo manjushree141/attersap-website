@@ -103,20 +103,21 @@ import './style.css';
         .join(' ')}</span>`;
   });
 
-  /* ---------- Auto-playing Ping-Pong Video + Right-to-Left Flowing Hero Messages ---------- */
+  /* ---------- Auto-playing Ping-Pong Video + Assembly-Synced Hero Messages ---------- */
   const heroEl = document.getElementById('top');
-  const heroCopyEl = document.getElementById('heroCopy');
   const heroVideo = document.getElementById('heroVideo');
   const heroToggle = document.getElementById('heroToggle');
   const heroToggleLabel = document.getElementById('heroToggleLabel');
   const heroSlides = [...document.querySelectorAll('#heroSlides .hero-slide')];
   const heroStepBtns = [...document.querySelectorAll('.hero-step-btn')];
 
+  // All 4 messages finish scrolling within the 10s forward assembly (0s -> 2.5s -> 5.0s -> 7.5s)
+  const SLIDE_TIMES = [0, 2.5, 5.0, 7.5];
+
   let userPausedHero = false;
   let heroInView = true;
-  let heroHoverPaused = false;
   let activeSlide = 0;
-  let slideTimer = null;
+  let fallbackTimer = null;
 
   function showHeroSlide(nextIdx, animate = true) {
     if (!heroSlides.length || nextIdx === activeSlide) return;
@@ -132,13 +133,11 @@ import './style.css';
       });
       nextEl.classList.add('is-active');
     } else {
-      // Position incoming slide off to the right without transition
       nextEl.classList.add('no-anim');
       nextEl.classList.remove('is-active', 'is-exiting');
       void nextEl.offsetWidth;
       nextEl.classList.remove('no-anim');
 
-      // Slide outgoing off to the left and incoming from right to center
       prevEl.classList.remove('is-active');
       prevEl.classList.add('is-exiting');
       prevEl.setAttribute('aria-hidden', 'true');
@@ -153,7 +152,7 @@ import './style.css';
           void prevEl.offsetWidth;
           prevEl.classList.remove('no-anim');
         }
-      }, 650);
+      }, 460);
     }
 
     heroStepBtns.forEach((btn, idx) => {
@@ -163,13 +162,21 @@ import './style.css';
     });
   }
 
-  function syncSlideTimer() {
-    clearInterval(slideTimer);
-    slideTimer = null;
-    if (RM.matches || userPausedHero || !heroInView || heroHoverPaused || heroSlides.length < 2) return;
-    slideTimer = setInterval(() => {
+  function slideForVideoTime(t) {
+    if (t < 2.5) return 0;
+    if (t < 5.0) return 1;
+    if (t < 7.5) return 2;
+    return 3;
+  }
+
+  function syncFallbackTimer() {
+    clearInterval(fallbackTimer);
+    fallbackTimer = null;
+    const videoActive = heroVideo && heroVideo.readyState >= 2 && !heroVideo.paused;
+    if (RM.matches || userPausedHero || !heroInView || videoActive || heroSlides.length < 2) return;
+    fallbackTimer = setInterval(() => {
       if (!document.hidden) showHeroSlide((activeSlide + 1) % heroSlides.length, true);
-    }, 5200);
+    }, 2500);
   }
 
   function syncHeroPlayback(inView = heroInView) {
@@ -182,21 +189,28 @@ import './style.css';
         if (p && typeof p.catch === 'function') p.catch(() => {});
       }
     }
-    syncSlideTimer();
+    syncFallbackTimer();
+  }
+
+  if (heroVideo) {
+    heroVideo.addEventListener('timeupdate', () => {
+      if (RM.matches || userPausedHero || !heroInView) return;
+      const targetSlide = slideForVideoTime(heroVideo.currentTime);
+      if (targetSlide !== activeSlide) showHeroSlide(targetSlide, true);
+    });
+    heroVideo.addEventListener('playing', syncFallbackTimer);
   }
 
   heroStepBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const idx = Number(btn.dataset.slide);
       showHeroSlide(idx, true);
-      syncSlideTimer();
+      if (heroVideo && heroVideo.readyState >= 1) {
+        heroVideo.currentTime = SLIDE_TIMES[idx] || 0;
+      }
+      syncFallbackTimer();
     });
   });
-
-  if (heroCopyEl) {
-    heroCopyEl.addEventListener('pointerenter', () => { heroHoverPaused = true; syncSlideTimer(); });
-    heroCopyEl.addEventListener('pointerleave', () => { heroHoverPaused = false; syncSlideTimer(); });
-  }
 
   if (heroVideo && heroToggle && heroToggleLabel) {
     heroToggle.addEventListener('click', () => {
