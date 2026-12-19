@@ -77,59 +77,45 @@
   <div class="progress" aria-hidden="true"></div>
 
   <header class="hero" id="top">
-    <div class="stage" id="stage">
-      <div class="poster" aria-hidden="true"></div>
-      <div class="poster-end" aria-hidden="true"></div>
-      <video id="hero" preload="none" muted playsinline aria-hidden="true" tabindex="-1"></video>
-      <div class="scrim" aria-hidden="true"></div>
-      <div class="bands">
-        <div class="band band-hero on" data-a="0" data-b="0.26" data-ramp="0.04" data-fx="none" style="--sa:.96;--k:1;opacity:1">
-          <p class="kick mono">No IT team needed &middot; Built for small businesses</p>
-          <h1>Your business runs on loose parts.</h1>
-          <p class="sub">Forms here. Spreadsheets there. Someone copying it all by hand. We automate everyday busywork inside the tools you already use.</p>
-          <div class="ctas">
-            <a class="btn btn-primary" href="#estimate">See starter pricing <span class="arr" aria-hidden="true">&rarr;</span></a>
-            <a class="btn btn-ghost" href="#brief">Get a free workflow check</a>
+    <div class="wrap hero-split">
+      <div class="hero-media">
+        <div class="hero-frame-wrap">
+          <div class="hero-frame">
+            <video
+              id="heroVideo"
+              class="hero-video"
+              src="assets/hero-loop.mp4"
+              poster="assets/hero-ending.jpg"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Animation showing loose business tools assembling into one automated system"
+            ></video>
+            <img class="hero-fallback" src="assets/hero-ending.jpg" alt="Finished AtterSap automated system illustration">
           </div>
-          <p class="hero-trust mono">Start from $490 &middot; Works with Gmail, Sheets, QuickBooks &amp; WhatsApp</p>
-        </div>
-        <div class="band" data-a="0.28" data-b="0.52" data-ramp="0.05" data-fx="snap" data-spread="0.45" style="--sa:.9">
-          <h2 class="split">We connect your everyday tools.</h2>
-          <p class="sub">Your inbox, calendar, spreadsheets, and billing software—talking to each other automatically with zero copy-paste.</p>
-        </div>
-        <div class="band" data-a="0.54" data-b="0.76" data-ramp="0.05" data-fx="weave" data-spread="0.4" style="--sa:.92">
-          <h2 class="split">AI handles the repetitive steps.</h2>
-          <p class="sub">Replies to leads after hours, reads messy PDFs and invoices, and sends accurate customer quotes in seconds.</p>
-        </div>
-        <div class="band settle" data-a="0.78" data-b="1" data-ramp="0.06" data-fx="rise" style="--sa:.9">
-          <h2 class="split rise">Done for you. Priced for real life.</h2>
-          <p class="sub">Start with one bottleneck for a few hundred dollars—not a giant enterprise IT project. Scoped in days, live in a week or two.</p>
-          <div class="ctas">
-            <a class="btn btn-primary" href="#brief">Get a free workflow check <span class="arr" aria-hidden="true">&rarr;</span></a>
-            <a class="btn btn-ghost" href="#estimate">Estimate your cost</a>
-          </div>
+          <button
+            type="button"
+            class="hero-toggle mono"
+            id="heroToggle"
+            aria-label="Pause background animation"
+          >
+            <span class="hero-dot" aria-hidden="true"></span>
+            <span id="heroToggleLabel">Pause</span>
+          </button>
         </div>
       </div>
-      <div class="hud mono" aria-hidden="true">
-        <svg class="ring" viewBox="0 0 48 48"><circle class="track" cx="24" cy="24" r="20" fill="none" stroke-width="4"/><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="126" style="stroke-dashoffset:var(--ld,126)"/></svg>
-        <svg class="chev" viewBox="0 0 14 14"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-        <span class="hud-label">Scroll to explore</span>
-        <span class="bar"><i></i></span>
-      </div>
-    </div>
 
-    <div class="static-hero">
-      <div class="static-art">
-        <img src="assets/hero-ending-m.jpg" alt="A finished robot assembled from orange and cream parts in profile">
-      </div>
-      <div class="static-copy">
+      <div class="hero-copy">
         <p class="kick mono">No IT team needed &middot; Built for small businesses</p>
-        <h1>Done for you. Priced for real life.</h1>
-        <p class="sub">AtterSap automates everyday manual work inside the tools you already use. Start with one fix from $490—no IT staff required.</p>
+        <h1>Your business runs on loose parts.</h1>
+        <p class="sub">Forms here. Spreadsheets there. Someone copying it all by hand. We automate everyday busywork inside the tools you already use.</p>
         <div class="ctas">
           <a class="btn btn-primary" href="#estimate">See starter pricing <span class="arr" aria-hidden="true">&rarr;</span></a>
           <a class="btn btn-ghost" href="#brief">Get a free workflow check</a>
         </div>
+        <p class="hero-trust mono">Start from $490 &middot; Works with Gmail, Sheets, QuickBooks &amp; WhatsApp</p>
       </div>
     </div>
   </header>

@@ -11,14 +11,6 @@ import './style.css';
 
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-  const smoothstep = (p, e0, e1) => {
-    const t = clamp((p - e0) / (e1 - e0), 0, 1);
-    return t * t * (3 - 2 * t);
-  };
-  function rng(seed) {
-    let s = seed >>> 0;
-    return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
-  }
 
   /* ---------- Responsive navbar (single semantic nav + native popover menu) ---------- */
   const siteHeader = document.getElementById('siteHeader');
@@ -100,61 +92,6 @@ import './style.css';
     document.fonts && document.fonts.ready.then(syncNavbar);
   }
 
-  /* ---------- Split hero text (bands 2-4 only; band 1 is immediately legible) ---------- */
-  document.querySelectorAll('.band').forEach((band, bi) => {
-    const el = band.querySelector('.split');
-    if (!el) return;
-    const fx = band.dataset.fx;
-    if (fx === 'none') return;
-
-    const spread = +band.dataset.spread || 0.5;
-    const r = rng(101 + bi * 37);
-    const text = el.textContent.trim();
-    const words = text.split(' ');
-    const total = text.replace(/ /g, '').length;
-
-    el.textContent = '';
-    const sr = document.createElement('span');
-    sr.className = 'vh';
-    sr.textContent = text;
-    el.appendChild(sr);
-
-    const vis = document.createElement('span');
-    vis.setAttribute('aria-hidden', 'true');
-    el.appendChild(vis);
-
-    let ci = 0;
-    words.forEach((w, wi) => {
-      const ws = document.createElement('span');
-      ws.className = 'w';
-      if (fx === 'rise') {
-        ws.textContent = w;
-        ws.style.setProperty('--th', (wi / words.length * 0.4).toFixed(3));
-      } else {
-        [...w].forEach((ch) => {
-          const c = document.createElement('span');
-          c.className = 'c';
-          c.textContent = ch;
-          let th;
-          let jx = 0;
-          let jy = 0;
-          if (fx === 'snap') {
-            th = (ci / total) * spread + r() * 0.05;
-            jx = (r() > 0.5 ? 1 : -1) * (36 + r() * 52);
-          } else {
-            th = (ci / total) * spread + r() * 0.04;
-            jy = (ci % 2 ? 1 : -1) * (20 + r() * 10);
-          }
-          c.style.cssText = `--th:${th.toFixed(3)};--jx:${jx.toFixed(1)}px;--jy:${jy.toFixed(1)}px;--jr:0deg`;
-          ws.appendChild(c);
-          ci++;
-        });
-      }
-      vis.appendChild(ws);
-      if (wi < words.length - 1) vis.appendChild(document.createTextNode(' '));
-    });
-  });
-
   /* ---------- Masked headline words (preserve accessible text via .vh) ---------- */
   document.querySelectorAll('h2.hm').forEach((h) => {
     const text = h.textContent.trim();
@@ -166,306 +103,42 @@ import './style.css';
         .join(' ')}</span>`;
   });
 
-  /* ---------- Scrub hero ---------- */
-  const VARIANTS = {
-    wide: { url: 'assets/hero-scrub.mp4', bytes: 9569825, poster: 'assets/hero-poster.jpg', end: 'assets/hero-ending.jpg' },
-    tall: { url: 'assets/hero-scrub-m.mp4', bytes: 5288289, poster: 'assets/hero-poster-m.jpg', end: 'assets/hero-ending-p.jpg' },
-  };
-  const TALL_Q = '(max-width: 720px), (orientation: portrait) and (max-width: 1024px), (orientation: portrait) and (pointer: coarse)';
-  const hero = document.getElementById('top');
-  const stage = document.getElementById('stage');
-  const video = document.getElementById('hero');
-  const posterLayer = stage.querySelector('.poster');
-  const posterEnd = stage.querySelector('.poster-end');
-  const hudEl = stage.querySelector('.hud');
-  const ring = stage.querySelector('.ring');
-  const hudLabel = stage.querySelector('.hud-label');
-  const bands = [...document.querySelectorAll('.band')].map((el) => ({
-    el,
-    a: +el.dataset.a,
-    b: +el.dataset.b,
-    ramp: +el.dataset.ramp || 0,
-    op: -1,
-    k: -1,
-    on: null,
-  }));
-  const LAST = bands.length - 1;
+  /* ---------- Auto-playing Split Hero Video (pauses off-screen & on user toggle) ---------- */
+  const heroEl = document.getElementById('top');
+  const heroVideo = document.getElementById('heroVideo');
+  const heroToggle = document.getElementById('heroToggle');
+  const heroToggleLabel = document.getElementById('heroToggleLabel');
+  let userPausedHero = false;
 
-  let target = 0;
-  let shown = 0;
-  let rafId = null;
-  let lastTick = 0;
-  let heroOnScreen = true;
-  let failed = false;
-  let endOp = -1;
-  let lastLabel = '';
-  let lastLabelAt = 0;
-  let lastBar = -1;
-  let variant = null;
-  let loadGen = 0;
-  let objUrl = null;
-
-  let heroRange = 1;
-  function heroProgress() {
-    if (heroRange <= 0) return 0;
-    return clamp(scrollY / heroRange, 0, 1);
-  }
-
-  let seekBusy = false;
-  let pendingTime = null;
-  let lastSeekedTime = -1;
-  function requestSeek(t) {
-    if (!video.duration || failed) return;
-    const quantized = Math.round(t * 24) / 24;
-    if (Math.abs(quantized - lastSeekedTime) < 0.03) return;
-    if (seekBusy) {
-      pendingTime = quantized;
-      return;
-    }
-    seekBusy = true;
-    lastSeekedTime = quantized;
-    video.currentTime = quantized;
-  }
-
-  video.addEventListener('seeked', () => {
-    seekBusy = false;
-    if (pendingTime !== null) {
-      const t = pendingTime;
-      pendingTime = null;
-      requestSeek(t);
-    }
-  });
-
-  video.addEventListener('error', () => {
-    seekBusy = false;
-    pendingTime = null;
-    if (video.getAttribute('src')) failVideo(loadGen);
-  });
-
-  const progressToTime = (p) => Math.min(video.duration - 0.04, Math.min(1, p / 0.92) * video.duration);
-
-  function updateCaptions(p, now) {
-    for (let i = 0; i < bands.length; i++) {
-      const B = bands[i];
-      const a = B.a;
-      const b = B.b;
-      const f = Math.min(0.025, (b - a) / 3);
-      const op = (i === 0 ? 1 : smoothstep(p, a, a + f)) * (i === LAST ? 1 : 1 - smoothstep(p, b - f, b));
-      const k = i === 0 ? 1 : clamp((p - a) / (B.ramp || Math.min(0.03, (b - a) * 0.35)), 0, 1);
-      if (Math.abs(op - B.op) > 0.004 || ((op === 0 || op === 1) && op !== B.op)) {
-        B.op = op;
-        B.el.style.opacity = op.toFixed(3);
-      }
-      if (Math.abs(k - B.k) > 0.008 || ((k === 0 || k === 1) && k !== B.k)) {
-        B.k = k;
-        B.el.style.setProperty('--k', k.toFixed(3));
-      }
-      const on = op > 0.5;
-      if (on !== B.on) {
-        B.on = on;
-        B.el.classList.toggle('on', on);
-      }
-    }
-
-    if (failed) {
-      const eo = smoothstep(p, 0.52, 0.8);
-      if (Math.abs(eo - endOp) > 0.004 || ((eo === 0 || eo === 1) && eo !== endOp)) {
-        endOp = eo;
-        posterEnd.style.opacity = eo.toFixed(3);
-      }
-    }
-
-    const t = now || performance.now();
-    if (stage.classList.contains('video-ready') && t - lastLabelAt >= 100) {
-      const txt = p < 0.06 ? 'Scroll to explore' : `Step ${Math.min(4, Math.floor(p * 4) + 1)} / 4`;
-      if (txt !== lastLabel) {
-        lastLabel = txt;
-        lastLabelAt = t;
-        hudLabel.textContent = txt;
-      }
-      const pb = Math.round(p * 200) / 200;
-      if (pb !== lastBar) {
-        lastBar = pb;
-        hudEl.style.setProperty('--p', pb);
-      }
-    }
-  }
-
-  function tick(now) {
-    const dt = Math.min(100, now - (lastTick || now));
-    lastTick = now;
-    shown += (target - shown) * (1 - Math.pow(1 - 0.34, dt / 16.667));
-    if (Math.abs(target - shown) < 0.0005) {
-      shown = target;
-      rafId = null;
-      lastTick = 0;
+  function syncHeroPlayback(inView = true) {
+    if (!heroVideo) return;
+    if (RM.matches || userPausedHero || !inView) {
+      heroVideo.pause();
     } else {
-      rafId = requestAnimationFrame(tick);
-    }
-    if (video.duration) requestSeek(progressToTime(shown));
-    updateCaptions(shown, now);
-    panTall(shown);
-  }
-
-  let lastPan = -1;
-  function panTall(p) {
-    if (variant !== 'tall') return;
-    const x = Math.round(52 - 32 * smoothstep(p, 0.55, 0.92));
-    if (x === lastPan) return;
-    lastPan = x;
-    const v = `${x}% 30%`;
-    video.style.objectPosition = v;
-    posterLayer.style.backgroundPosition = v;
-    posterEnd.style.backgroundPosition = v;
-  }
-
-  function onScroll() {
-    target = heroProgress();
-    if (rafId === null && heroOnScreen) rafId = requestAnimationFrame(tick);
-  }
-
-  new IntersectionObserver((es) => {
-    heroOnScreen = es[0].isIntersecting;
-    if (heroOnScreen && scrubOn) onScroll();
-  }).observe(hero);
-
-  function loadVariant(name) {
-    if (variant === name) return;
-    variant = name;
-    const V = VARIANTS[name];
-    const gen = ++loadGen;
-    lastPan = -1;
-    video.style.objectPosition = posterLayer.style.backgroundPosition = posterEnd.style.backgroundPosition = '';
-    failed = false;
-    seekBusy = false;
-    pendingTime = null;
-    endOp = -1;
-    lastLabel = '';
-    lastBar = -1;
-    stage.classList.remove('video-ready', 'video-failed');
-    posterEnd.style.opacity = 0;
-    posterEnd.style.backgroundImage = '';
-    if (objUrl) {
-      video.removeAttribute('src');
-      video.load();
-      URL.revokeObjectURL(objUrl);
-      objUrl = null;
-    }
-    ring.style.setProperty('--ld', 126);
-    hudLabel.textContent = 'Scroll to explore';
-    posterLayer.style.backgroundImage = `url('${V.poster}')`;
-    lastSeekedTime = -1;
-    loadHeroBlob(V, gen).catch(() => failVideo(gen));
-  }
-
-  function onVideoReady(gen) {
-    video.addEventListener('canplay', () => {
-      if (gen !== loadGen) return;
-      const land = () => {
-        requestSeek(progressToTime(heroProgress()));
-        stage.classList.add('video-ready');
-        lastLabel = '';
-        updateCaptions(shown);
-        panTall(shown);
-      };
-      const p = video.play();
-      if (p && p.then) p.then(() => { video.pause(); land(); }).catch(land);
-      else land();
-    }, { once: true });
-  }
-
-  async function loadHeroBlob(V, gen) {
-    if (location.protocol === 'file:') {
-      video.preload = 'auto';
-      video.src = V.url;
-      video.load();
-      onVideoReady(gen);
-      return;
-    }
-    const ctrl = new AbortController();
-    let watchdog = setTimeout(() => ctrl.abort(), 20000);
-    const res = await fetch(V.url, { priority: 'low', signal: ctrl.signal });
-    if (!res.ok || !res.body) throw new Error('bad response');
-    const total = Number(res.headers.get('Content-Length')) || V.bytes;
-    const reader = res.body.getReader();
-    const chunks = [];
-    let got = 0;
-    let lastRing = 0;
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      if (gen !== loadGen) {
-        ctrl.abort();
-        return;
-      }
-      clearTimeout(watchdog);
-      watchdog = setTimeout(() => ctrl.abort(), 20000);
-      chunks.push(value);
-      got += value.length;
-      const frac = Math.min(1, got / total);
-      const now = performance.now();
-      if (now - lastRing > 100 || frac === 1) {
-        lastRing = now;
-        ring.style.setProperty('--ld', Math.round(126 * (1 - frac)));
-      }
-    }
-    clearTimeout(watchdog);
-    if (gen !== loadGen) return;
-    ring.style.setProperty('--ld', 0);
-    objUrl = URL.createObjectURL(new Blob(chunks, { type: 'video/mp4' }));
-    video.src = objUrl;
-    video.load();
-    onVideoReady(gen);
-  }
-
-  function failVideo(gen) {
-    if (gen !== loadGen || failed) return;
-    failed = true;
-    stage.classList.add('video-failed');
-    posterEnd.style.backgroundImage = `url('${VARIANTS[variant].end}')`;
-    hudLabel.textContent = 'Scroll to explore';
-    endOp = -1;
-    updateCaptions(heroProgress());
-  }
-
-  const GATES = [
-    '(orientation: landscape) and (pointer: coarse) and (max-height: 560px)',
-    '(prefers-reduced-motion: reduce)',
-  ];
-  let scrubOn = false;
-
-  function enableScrub() {
-    loadVariant(matchMedia(TALL_Q).matches ? 'tall' : 'wide');
-    if (scrubOn) {
-      onScroll();
-      return;
-    }
-    scrubOn = true;
-    addEventListener('scroll', onScroll, { passive: true });
-    bands.forEach((b) => { b.op = -1; b.k = -1; b.on = null; });
-    unpinFinalStates();
-    shown = target = heroProgress();
-    updateCaptions(shown);
-    onScroll();
-  }
-
-  function disableScrub() {
-    if (!scrubOn) return;
-    scrubOn = false;
-    removeEventListener('scroll', onScroll);
-    if (rafId !== null) {
-      cancelAnimationFrame(rafId);
-      rafId = null;
-      lastTick = 0;
+      const p = heroVideo.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
     }
   }
 
-  function applyHeroMode() {
-    if (GATES.some((q) => matchMedia(q).matches)) disableScrub();
-    else enableScrub();
-  }
+  if (heroVideo && heroToggle && heroToggleLabel) {
+    heroToggle.addEventListener('click', () => {
+      userPausedHero = !userPausedHero;
+      heroToggle.classList.toggle('is-paused', userPausedHero);
+      heroToggleLabel.textContent = userPausedHero ? 'Play' : 'Pause';
+      heroToggle.setAttribute(
+        'aria-label',
+        userPausedHero ? 'Play background animation' : 'Pause background animation'
+      );
+      syncHeroPlayback(true);
+    });
 
-  [...GATES, TALL_Q].map((q) => matchMedia(q)).forEach((m) => m.addEventListener('change', applyHeroMode));
+    if (heroEl) {
+      new IntersectionObserver(
+        (entries) => syncHeroPlayback(entries[0].isIntersecting),
+        { threshold: 0.05 }
+      ).observe(heroEl);
+    }
+  }
 
   /* ---------- Bulletproof reveals (prevents mobile stuck low-opacity sections) ---------- */
   const revealTargets = [...document.querySelectorAll('[data-reveal]')];
@@ -573,7 +246,6 @@ import './style.css';
 
   function measure() {
     const sy = scrollY;
-    heroRange = Math.max(1, hero.offsetHeight - innerHeight);
     docMax = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     cachedMainTop = main.getBoundingClientRect().top + sy;
     cachedMainHeight = Math.max(1, main.offsetHeight);
@@ -1178,9 +850,12 @@ import './style.css';
   }
 
   RM.addEventListener('change', (e) => {
-    if (e.matches) pinToFinalStates();
-    else {
-      applyHeroMode();
+    if (e.matches) {
+      syncHeroPlayback(false);
+      pinToFinalStates();
+    } else {
+      unpinFinalStates();
+      syncHeroPlayback(true);
       measure();
       if (mqOn && mqRaf === null) {
         mqMeasure();
@@ -1191,6 +866,6 @@ import './style.css';
   });
 
   if (RM.matches) pinToFinalStates();
-  applyHeroMode();
+  syncHeroPlayback(true);
   measure();
 })();
