@@ -205,22 +205,26 @@ import './style.css';
   let loadGen = 0;
   let objUrl = null;
 
+  let heroRange = 1;
   function heroProgress() {
-    const range = hero.offsetHeight - innerHeight;
-    if (range <= 0) return 0;
-    return clamp(-hero.getBoundingClientRect().top / range, 0, 1);
+    if (heroRange <= 0) return 0;
+    return clamp(scrollY / heroRange, 0, 1);
   }
 
   let seekBusy = false;
   let pendingTime = null;
+  let lastSeekedTime = -1;
   function requestSeek(t) {
     if (!video.duration || failed) return;
+    const quantized = Math.round(t * 24) / 24;
+    if (Math.abs(quantized - lastSeekedTime) < 0.03) return;
     if (seekBusy) {
-      pendingTime = t;
+      pendingTime = quantized;
       return;
     }
     seekBusy = true;
-    video.currentTime = t;
+    lastSeekedTime = quantized;
+    video.currentTime = quantized;
   }
 
   video.addEventListener('seeked', () => {
@@ -290,7 +294,7 @@ import './style.css';
   function tick(now) {
     const dt = Math.min(100, now - (lastTick || now));
     lastTick = now;
-    shown += (target - shown) * (1 - Math.pow(1 - 0.16, dt / 16.667));
+    shown += (target - shown) * (1 - Math.pow(1 - 0.34, dt / 16.667));
     if (Math.abs(target - shown) < 0.0005) {
       shown = target;
       rafId = null;
@@ -350,17 +354,8 @@ import './style.css';
     ring.style.setProperty('--ld', 126);
     hudLabel.textContent = 'Scroll to explore';
     posterLayer.style.backgroundImage = `url('${V.poster}')`;
-    let started = false;
-    const go = () => {
-      if (started || gen !== loadGen) return;
-      started = true;
-      loadHeroBlob(V, gen).catch(() => failVideo(gen));
-    };
-    const img = new Image();
-    img.onload = go;
-    img.onerror = go;
-    img.src = V.poster;
-    setTimeout(go, 3500);
+    lastSeekedTime = -1;
+    loadHeroBlob(V, gen).catch(() => failVideo(gen));
   }
 
   function onVideoReady(gen) {
@@ -559,9 +554,10 @@ import './style.css';
     requestAnimationFrame(step);
   }
 
-  /* ---------- Page motion: parallax, dark panels, trace, progress ---------- */
+  /* ---------- Page motion: cached geometry (zero layout reads during scroll) ---------- */
   const main = document.getElementById('main');
   const progressEl = document.querySelector('.progress');
+  const nativeScrollTimeline = CSS.supports('animation-timeline: scroll()');
   const pars = [...document.querySelectorAll('[data-par]')].map((el) => ({
     el,
     s: +el.dataset.par,
@@ -570,16 +566,31 @@ import './style.css';
     h: 0,
     last: '',
   }));
-  const darks = [...document.querySelectorAll('.dark')].map((el) => ({ el, last: -1 }));
+  const darks = [...document.querySelectorAll('.dark')].map((el) => ({ el, top: 0, last: -1 }));
+  let docMax = 1;
+  let cachedMainTop = 0;
+  let cachedMainHeight = 1;
 
   function measure() {
+    const sy = scrollY;
+    heroRange = Math.max(1, hero.offsetHeight - innerHeight);
+    docMax = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    cachedMainTop = main.getBoundingClientRect().top + sy;
+    cachedMainHeight = Math.max(1, main.offsetHeight);
+
     pars.forEach((p) => {
       p.el.style.transform = 'none';
       const r = p.el.getBoundingClientRect();
-      p.base = r.top + scrollY + r.height / 2;
+      p.base = r.top + sy + r.height / 2;
       p.h = r.height;
       p.last = '';
     });
+
+    darks.forEach((d) => {
+      d.top = d.el.getBoundingClientRect().top + sy;
+      d.last = -1;
+    });
+
     buildTrace();
     layoutWires(false);
     pageMotion();
@@ -590,8 +601,10 @@ import './style.css';
     const vh = innerHeight;
     const sy = scrollY;
     const still = RM.matches;
-    const docMax = document.documentElement.scrollHeight - vh;
-    progressEl.style.transform = `scaleX(${docMax > 0 ? (sy / docMax).toFixed(4) : 0})`;
+
+    if (!nativeScrollTimeline) {
+      progressEl.style.transform = `scaleX(${clamp(sy / docMax, 0, 1).toFixed(4)})`;
+    }
 
     if (!still) {
       for (const p of pars) {
@@ -606,17 +619,15 @@ import './style.css';
     }
 
     for (const d of darks) {
-      const top = d.el.getBoundingClientRect().top;
+      const top = d.top - sy;
       const k = still ? 1 : clamp((vh - top) / (vh * 0.7), 0, 1);
-      const kk = Math.round(k * 200) / 200;
+      const kk = Math.round(k * 100) / 100;
       if (kk !== d.last) {
         d.last = kk;
-        d.el.style.setProperty('--ds', (0.95 + 0.05 * kk).toFixed(4));
-        d.el.style.setProperty('--dr', (28 * (1 - kk)).toFixed(1));
+        d.el.style.setProperty('--ds', (0.96 + 0.04 * kk).toFixed(4));
       }
     }
-    drawTrace();
-    revealVisibleOrPassed();
+    drawTrace(sy, vh);
   }
 
   /* ---------- Method circuit ---------- */
@@ -774,11 +785,10 @@ import './style.css';
     traceOff = -1;
   }
 
-  function drawTrace() {
+  function drawTrace(sy, vh) {
     if (!traceVisible) return;
-    const mainTop = main.getBoundingClientRect().top + scrollY;
-    const head = scrollY + innerHeight * 0.62 - mainTop;
-    const prog = RM.matches ? 1 : clamp(head / main.offsetHeight, 0, 1);
+    const head = sy + vh * 0.62 - cachedMainTop;
+    const prog = RM.matches ? 1 : clamp(head / cachedMainHeight, 0, 1);
     const off = Math.round(traceLen * (1 - prog));
     if (off !== traceOff) {
       traceOff = off;
