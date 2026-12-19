@@ -103,21 +103,99 @@ import './style.css';
         .join(' ')}</span>`;
   });
 
-  /* ---------- Auto-playing Split Hero Video (pauses off-screen & on user toggle) ---------- */
+  /* ---------- Auto-playing Ping-Pong Video + Right-to-Left Flowing Hero Messages ---------- */
   const heroEl = document.getElementById('top');
+  const heroCopyEl = document.getElementById('heroCopy');
   const heroVideo = document.getElementById('heroVideo');
   const heroToggle = document.getElementById('heroToggle');
   const heroToggleLabel = document.getElementById('heroToggleLabel');
-  let userPausedHero = false;
+  const heroSlides = [...document.querySelectorAll('#heroSlides .hero-slide')];
+  const heroStepBtns = [...document.querySelectorAll('.hero-step-btn')];
 
-  function syncHeroPlayback(inView = true) {
-    if (!heroVideo) return;
-    if (RM.matches || userPausedHero || !inView) {
-      heroVideo.pause();
+  let userPausedHero = false;
+  let heroInView = true;
+  let heroHoverPaused = false;
+  let activeSlide = 0;
+  let slideTimer = null;
+
+  function showHeroSlide(nextIdx, animate = true) {
+    if (!heroSlides.length || nextIdx === activeSlide) return;
+    const prevIdx = activeSlide;
+    const prevEl = heroSlides[prevIdx];
+    const nextEl = heroSlides[nextIdx];
+    activeSlide = nextIdx;
+
+    if (!animate || RM.matches) {
+      heroSlides.forEach((el, idx) => {
+        el.classList.remove('is-active', 'is-exiting');
+        el.setAttribute('aria-hidden', String(idx !== nextIdx));
+      });
+      nextEl.classList.add('is-active');
     } else {
-      const p = heroVideo.play();
-      if (p && typeof p.catch === 'function') p.catch(() => {});
+      // Position incoming slide off to the right without transition
+      nextEl.classList.add('no-anim');
+      nextEl.classList.remove('is-active', 'is-exiting');
+      void nextEl.offsetWidth;
+      nextEl.classList.remove('no-anim');
+
+      // Slide outgoing off to the left and incoming from right to center
+      prevEl.classList.remove('is-active');
+      prevEl.classList.add('is-exiting');
+      prevEl.setAttribute('aria-hidden', 'true');
+
+      nextEl.classList.add('is-active');
+      nextEl.setAttribute('aria-hidden', 'false');
+
+      setTimeout(() => {
+        if (!prevEl.classList.contains('is-active')) {
+          prevEl.classList.add('no-anim');
+          prevEl.classList.remove('is-exiting');
+          void prevEl.offsetWidth;
+          prevEl.classList.remove('no-anim');
+        }
+      }, 650);
     }
+
+    heroStepBtns.forEach((btn, idx) => {
+      const on = idx === nextIdx;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', String(on));
+    });
+  }
+
+  function syncSlideTimer() {
+    clearInterval(slideTimer);
+    slideTimer = null;
+    if (RM.matches || userPausedHero || !heroInView || heroHoverPaused || heroSlides.length < 2) return;
+    slideTimer = setInterval(() => {
+      if (!document.hidden) showHeroSlide((activeSlide + 1) % heroSlides.length, true);
+    }, 5200);
+  }
+
+  function syncHeroPlayback(inView = heroInView) {
+    heroInView = inView;
+    if (heroVideo) {
+      if (RM.matches || userPausedHero || !inView) {
+        heroVideo.pause();
+      } else {
+        const p = heroVideo.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+    }
+    syncSlideTimer();
+  }
+
+  heroStepBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.slide);
+      showHeroSlide(idx, true);
+      syncSlideTimer();
+    });
+  });
+
+  if (heroCopyEl) {
+    heroCopyEl.addEventListener('pointerenter', () => { heroHoverPaused = true; syncSlideTimer(); });
+    heroCopyEl.addEventListener('pointerleave', () => { heroHoverPaused = false; syncSlideTimer(); });
   }
 
   if (heroVideo && heroToggle && heroToggleLabel) {
@@ -127,9 +205,9 @@ import './style.css';
       heroToggleLabel.textContent = userPausedHero ? 'Play' : 'Pause';
       heroToggle.setAttribute(
         'aria-label',
-        userPausedHero ? 'Play background animation' : 'Pause background animation'
+        userPausedHero ? 'Play hero animation' : 'Pause hero animation'
       );
-      syncHeroPlayback(true);
+      syncHeroPlayback(heroInView);
     });
 
     if (heroEl) {

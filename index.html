@@ -107,10 +107,35 @@
         </div>
       </div>
 
-      <div class="hero-copy">
+      <div class="hero-copy" id="heroCopy">
         <p class="kick mono">No IT team needed &middot; Built for small businesses</p>
-        <h1>Your business runs on loose parts.</h1>
-        <p class="sub">Forms here. Spreadsheets there. Someone copying it all by hand. We automate everyday busywork inside the tools you already use.</p>
+
+        <div class="hero-slides" id="heroSlides">
+          <div class="hero-slide is-active">
+            <h1 class="hero-title">Your business runs on loose parts.</h1>
+            <p class="sub">Forms here. Spreadsheets there. Someone copying it all by hand. We automate everyday busywork inside the tools you already use.</p>
+          </div>
+          <div class="hero-slide" aria-hidden="true">
+            <p class="hero-title">We connect your everyday tools.</p>
+            <p class="sub">Your inbox, calendar, spreadsheets, and billing software—talking to each other automatically with zero copy-paste.</p>
+          </div>
+          <div class="hero-slide" aria-hidden="true">
+            <p class="hero-title">AI handles the repetitive steps.</p>
+            <p class="sub">Replies to leads after hours, reads messy PDFs and invoices, and sends accurate customer quotes in seconds.</p>
+          </div>
+          <div class="hero-slide" aria-hidden="true">
+            <p class="hero-title">Done for you. Priced for real life.</p>
+            <p class="sub">Start with one bottleneck for a few hundred dollars—not a giant enterprise IT project. Scoped in days, live in a week or two.</p>
+          </div>
+        </div>
+
+        <div class="hero-steps mono" role="tablist" aria-label="Hero highlights">
+          <button type="button" class="hero-step-btn is-active" data-slide="0" role="tab" aria-selected="true" aria-label="Step 1: Loose parts">01</button>
+          <button type="button" class="hero-step-btn" data-slide="1" role="tab" aria-selected="false" aria-label="Step 2: Connect tools">02</button>
+          <button type="button" class="hero-step-btn" data-slide="2" role="tab" aria-selected="false" aria-label="Step 3: AI steps">03</button>
+          <button type="button" class="hero-step-btn" data-slide="3" role="tab" aria-selected="false" aria-label="Step 4: Done for you">04</button>
+        </div>
+
         <div class="ctas">
           <a class="btn btn-primary" href="#estimate">See starter pricing <span class="arr" aria-hidden="true">&rarr;</span></a>
           <a class="btn btn-ghost" href="#brief">Get a free workflow check</a>
